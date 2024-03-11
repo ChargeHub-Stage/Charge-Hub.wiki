@@ -115,4 +115,39 @@ De eerste extra waar we aan beginnen is het leveling systeem, wanneer je goed ge
 Vervolgens beginnen we aan de instellingen.
 
 # 4 Data Model
-<img width="1092" alt="image" src="https://github.com/ChargeHub-Stage/Charge-Hub/assets/91054329/598149ab-247b-4b12-8301-720a08271a99">
+In dit onderdeel gaan we het datamodel uitleggen.
+
+## 4.1 Entiteiten
+
+### 4.1.1 User
+Voor de users gaan we het email, wachtwoord, naam, level, en huidige punten aantal bijhouden. Vervolgens voor onze level entity gaan we een level bijhouden.
+
+### 4.1.2 Level
+Voor een level gaan we de waarde van het level zelf opslaan, maar ook de "requiredPoints" en de "pointsToNextLevel", de requiredPoints zijn de punten die nodig zijn om het huidige level te behalen. De pointsToNextLevel zijn het aantal punten dat je moet behalen om naar het volgende level te gaan.
+
+### 4.1.3 Car
+Voor een auto houden we bij tot welke user hij behoort. Ook slaan we het merk en de nummerplaat op.
+
+### 4.1.4 Reservation
+Voor een reservatie houden we bij van welke user hij is, dit is Null Allowed. De reden hierachter is zodat we gemakkelijk kunnen kijken of een reservatie beschikbaar is door een simpele null-check te doen. Dan moeten we niet een extra variable in de tabel steken. Voor de reservaties houden we ook bij aan welke laadpaal hij zit, en uiteraard de start en eind tijd.
+
+### 4.1.5 ChargeHub
+Voor een laadpaal houden we alleen de naam bij.
+
+## 4.2 Relaties
+In dit onderdeel gaan we elke relatie tussen de tabellen uitleggen.
+
+### 4.2.1 R1
+Dit is de relatie tussen een User en een Car, een car kan maximaal tot 1 User behoren, terwijl een User meerdere auto's kan hebben.
+
+### 4.2.2 R2
+Dit is de relatie tussen een User en een Reservation, een User kan meerdere reservaties hebben, terwijl een reservatie maar tot 1 persoon kan behoren.
+
+### 4.2.3 R3
+Dit is de relatie tussen een Reservation en een ChargeHub, een Reservation kan maar tot 1 ChargeHub behoren, terwijl een ChargeHub meerdere reservaties kan hebben.
+
+### 4.2.4 R4
+Dit is de relatie tussen een User en een Level, een user kan maar 1 level hebben, terwijl een level tot meerdere users kan behoren.
+
+
+<img width="1102" alt="image" src="https://github.com/ChargeHub-Stage/Charge-Hub/assets/91054329/49c32c41-1fae-4d42-881b-40121a243ca9">
