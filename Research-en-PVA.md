@@ -73,19 +73,19 @@ Wanneer we onze componenten eenmaal af hebben, kunnen we naar het onboarding ged
   
 ### 3.3.1 Inloggen/Registreren (2-3 dagen)
 
-Dit is het eerste onderdeel van de onboarding waar we mee beginnen. We verwachten hier ongeveer een 2-3 tal dagen mee bezig te zijn. Dit is inclusief form validatie.
+Dit is het eerste onderdeel van de onboarding waar we mee beginnen. We verwachten hier ongeveer een 2-3 tal dagen mee bezig te zijn. Dit is inclusief form validatie. Dit doen we met behulp van Firebase. 
 
 ### 3.3.2 Profiel Vervolledigen (1 week)
 
-Wanneer het inloggen en registratie gedeelte af is, zullen we naar het profiel vervolledigen gaan. Dit houdt in het registreren/linken van je voertuig. Aangezien we hiervoor de externe carconnect API gaan gebruiken, die we nog nooit gebruikt hebben, verwachten we dat we ongeveer een week hiermee bezig gaan zijn.
+Wanneer het inloggen en registratie gedeelte af is, zullen we naar het profiel vervolledigen gaan. Dit houdt in het registreren/linken van je voertuig. Aangezien we hiervoor de externe carconnect API gaan gebruiken, die we nog nooit gebruikt hebben, verwachten we dat we ongeveer een week hiermee bezig gaan zijn. 
 
 ### 3.3.3 Permissies ( < 1 dag)
 
-Als laatste bij de onboarding gaan we het permissies vragen regelen, dit is nodig zodat de app meldingen kan sturen naar de gebruiker. We verwachten hier minder dan een dag mee bezig te zijn
+Als laatste bij de onboarding gaan we het permissies vragen regelen, dit is nodig zodat de app meldingen kan sturen naar de gebruiker. We verwachten hier minder dan een dag mee bezig te zijn.
 
 ## 3.4 Quick Reservatie (2 weken)
 
-Dit is het deel waarbij gebruikers een reservatie kunnen maken. Op deze pagina staan de beschikbare tijdsloten voor reservaties, met ook informatie over je eerstvolgende reservatie.  Ook ga je in dit deel je reservaties kunnen bewerken. Dit is 1 van de grotere onderdelen van de applicatie, hier schatten we een 2-tal weken mee bezig te zijn.
+Dit is het deel waarbij gebruikers een reservatie kunnen maken. Op deze pagina staan de beschikbare tijdsloten voor reservaties, met ook informatie over je eerstvolgende reservatie. Ook ga je in dit deel je reservaties kunnen bewerken. We zullen er rekening mee moeten houden dat reservaties niet overlappend kunnen zijn, zodat een laadpaal niet dubbel geboekt kan worden. Dit is 1 van de grotere onderdelen van de applicatie, hier schatten we een 2-tal weken mee bezig te zijn.
 
   
 ## 3.5 Custom Reservatie (2-3 weken)
@@ -94,7 +94,7 @@ Bij de custom reservaties kunnen gebruikers hun eigen tijdsloten maken, dit gaat
 
 ## 3.6 Verloop Laadbeurt (2 weken)
 
-Nadat het reserveren is afgerond zullen we beginnen aan het verloop van de laadbeurt, hier kan de gebruiker informatie zien over de huidige laadbeurt. Hiervoor gaan we uitzoeken hoe we een timer runnen, die zowel live update, maar ook onthouden wordt wanneer de applicatie afgesloten wordt, hier schatten we ook ongeveer 2 weken voor in
+Nadat het reserveren is afgerond zullen we beginnen aan het verloop van de laadbeurt, hier kan de gebruiker informatie zien over de huidige laadbeurt. Hiervoor gaan we uitzoeken hoe we een timer runnen, die zowel live update, maar ook onthouden wordt wanneer de applicatie afgesloten wordt, hier schatten we ook ongeveer 2 weken voor in.
 
 ## 3.6 Verloop Laadbeurt (2 weken)
 
@@ -102,7 +102,7 @@ Nadat het reserveren is afgerond zullen we beginnen aan het verloop van de laadb
 
 ## 3.7 Mijn Reservaties (2-3 dagen)
 
-Tot slot gaan we voor het MVP een pagina maken waar al je eigen reservaties op gezien kunnen worden. Hier verwachten we 2 tot 3 dagen mee bezig te zijn.
+Tot slot gaan we voor het MVP een pagina maken waar al je eigen reservaties op gezien kunnen worden. Hier verwachten we 2 tot 3 dagen mee bezig te zijn. Je zult de begin/eind tijden van je reservaties kunnen zien, maar ook aan welke paal je gereserveerd hebt. 
 
 ## 3.8 Extra’s
 
