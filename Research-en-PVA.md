@@ -113,3 +113,6 @@ De eerste extra waar we aan beginnen is het leveling systeem, wanneer je goed ge
 ### 3.8.2 Instellingen
 
 Vervolgens beginnen we aan de instellingen.
+
+# 4 Data Model
+<img width="1092" alt="image" src="https://github.com/ChargeHub-Stage/Charge-Hub/assets/91054329/598149ab-247b-4b12-8301-720a08271a99">
