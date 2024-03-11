@@ -30,11 +30,11 @@ Voor shared view models gaan wij een library gebruiken genaamd [KMM-ViewModel](h
 
 ## 2.4 Networking
 
-Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is een framework dat puur opgebouwd is uit kotlin, ook wordt dit ondersteund door zowel iOS als Android. Het is een heel bekend networking framework dat ervoor zorgt dat er meer dan genoeg artikelen, tutorials en documentatie over is. Nog een voordeel van Ktor is dat het heel veel gebruik maakt van coroutines, dit zorgt ervoor dat wij ons daar geen zorgen over moeten maken.
+Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is een framework dat puur opgebouwd is uit kotlin, ook wordt dit ondersteund door zowel iOS als Android. Het is een heel bekend networking framework dat ervoor zorgt dat er meer dan genoeg artikelen, tutorials en documentatie over is. Nog een voordeel van Ktor is dat het heel veel gebruik maakt van coroutines, dit zorgt ervoor dat wij ons daar geen zorgen over moeten maken. 
 
 ## 2.5 Databases
 
-Als database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. 
+Als database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. De reden dat we geen realm gebruiken is omdat het een NoSQL database is. Room wordt ook niet gebruikt, maar de reden daarvoor is omdat dat niet ondersteund wordt door iOS.
 
 ## 2.6 API’s / Tools
 
