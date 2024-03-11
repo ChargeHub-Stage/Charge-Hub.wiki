@@ -36,6 +36,8 @@ Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is ee
 
 Als database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. De reden dat we geen realm gebruiken is omdat het een NoSQL database is. Room wordt ook niet gebruikt, maar de reden daarvoor is omdat dat niet ondersteund wordt door iOS.
 
+De reden waarom SQLDelight zo goed is voor deze opdracht is omdat het typesafe code API's genereert op basis van je SQL statements. Dit is zeer handig voor complexe(re) operaties. SQLDelight is ook zeer efficiënt omdat het in runtime geen queries moet parsen en interpreteren [Source](https://www.baeldung.com/kotlin/sqldelight).
+
 ## 2.6 API’s / Tools
 
 Tijdens ons project zullen we een aantal externe API’s/Tools moeten gebruiken, in deze sectie gaan we deze bespreken.
