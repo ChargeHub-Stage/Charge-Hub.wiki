@@ -1,0 +1,115 @@
+# 1 Inleiding
+Voor onze stage gaan wij binnen 13-14 weken een mobiele applicatie maken voor het reserveren van laadpalen op kantoor. Dit gaan wij doen met behulp van Kotlin Multi Platform, met Shared Logic, en Native UI.
+
+## 1.1 Opdracht
+
+Onze opdracht wordt het maken van een reservatiesysteem voor de laadpalen van elektrische auto's op kantoor. Daar behoren een aantal functionaliteiten bij. Om te beginnen moeten gebruikers een account kunnen aanmaken en inloggen.   
+
+De volgende belangrijke feature is dat gebruikers snel een tijdslot kunnen reserveren, dit kunnen ze doen op de reservatiepagina door een tijdslot aan te duiden. Ook moeten gebruikers hun huidige reservaties kunnen bekijken. 
+
+Er gaat ook een optie komen om het verloop van je laadbeurt te bekijken. Ook moet er een mogelijkheid komen voor custom reservaties aan te maken. Een iets minder prioritaire feature is een leveling systeem, voor “goed” gedrag krijg je punten en voor “slecht” gedrag verlies je punten, met het leveling systeem kan je nieuwe features unlocken, bijvoorbeeld je kan langer op voorhand reserveren, of je unlocked een “ruil” functie, om reservaties te ruilen met iemand.
+
+De focus van onze opdracht ligt bij het reservatie gedeelte van de applicatie.
+
+
+# 2 Technologiën
+
+In deze sectie gaan we de keuzes van technologieën bespreken die wij gaan gebruiken gedurende ons project. 
+
+## 2.1 Shared Logic, Native UI
+
+Wij hebben gekozen voor de optie van shared logic en native UI omdat hier veel meer support voor is, het is veel makkelijker om artikelen/tutorials te vinden over dit onderwerp. Ook is het een voordeel dat we nu voor beide native libraries kunnen gebruiken. Compose multiplatform is ook nog nieuw en is op dit moment nog in alpha. 
+
+## 2.2 Dependency Injection
+
+Voor de dependency injection gaan we het [Koin](https://insert-koin.io/) framework gebruiken. Dit is over het algemeen een heel goed framework, en wordt ook veel gebruikt. Het ondersteunt ook Native UI in Kotlin Multi-Platform.
+
+## 2.3 View Models
+
+Voor shared view models gaan wij een library gebruiken genaamd [KMM-ViewModel](https://github.com/rickclephas/KMM-ViewModel). Dit is een zeer goed gedocumenteerde library die ervoor zorgt dat we de viewmodels tussen iOS en Android kunnen delen. De reden dat we voor dit gekozen hebben is omdat er zeer goede documentatie voor is, en ook zijn er artikelen over te vinden, over het algemeen lijkt dit ook een zeer goed onderhouden library te zijn.
+
+## 2.4 Networking
+
+Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is een framework dat puur opgebouwd is uit kotlin, ook wordt dit ondersteund door zowel iOS als Android. Het is een heel bekend networking framework dat ervoor zorgt dat er meer dan genoeg artikelen, tutorials en documentatie over is. Nog een voordeel van Ktor is dat het heel veel gebruik maakt van coroutines, dit zorgt ervoor dat wij ons daar geen zorgen over moeten maken.
+
+## 2.5 Databases
+
+Als database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. 
+
+## 2.6 API’s / Tools
+
+Tijdens ons project zullen we een aantal externe API’s/Tools moeten gebruiken, in deze sectie gaan we deze bespreken.
+
+### 2.6.1 Firebase
+
+Voor het inloggen en registreren, monitoren, enzovoorts gaan we gebruik maken van [Firebase](https://firebase.google.com/), dit is een heel bekend platform met een heel veel documentatie over alles wat ze aanbieden. 
+
+### 2.6.2 Car Connect
+
+Voor het linken van auto’s, gaan we de [carconnect API](https://www.carconnect.io/) gebruiken. Ook kunnen we met deze api gebruik maken van andere services. 
+
+## 2.7 Testing
+
+TODO
+
+**
+
+# 3 Timeline
+
+In deze sectie gaan we bespreken in welke volgorde we gaan werken, en hoelang we inschatten dat we er mee bezig zijn.  
+## 3.1 Project Setup (1 week)
+
+Het allereerste wat we gaan doen is het aanmaken en klaarzetten van ons project zodat we kunnen beginnen met programmeren. Hier verwachten we een uur mee bezig te zijn
+
+##   
+3.2 Componenten (1 dag)
+
+Om te beginnen gaan we alle componenten die in [figma](https://www.figma.com/file/aMaLSUfXzMWsFAR8Lg2OYV/Charge-Hub---Designs?type=design&node-id=331-4944&mode=design&t=CvTCnLeDD1mjZEKN-0) staan implementeren, dit zorgt ervoor dat we alles al ter beschikking hebben, en dat we niet “on the go” componenten moeten bijmaken. Hier verwachten we ongeveer een dag mee bezig te zijn.
+
+## 3.3 Onboarding (1.5 weken)
+
+Wanneer we onze componenten eenmaal af hebben, kunnen we naar het onboarding gedeelte gaan. Dit bestaat uit meerdere onderdelen, namelijk het inloggen/registreren, profiel vervolledigen, en permissies.  
+  
+### 3.3.1 Inloggen/Registreren (2-3 dagen)
+
+Dit is het eerste onderdeel van de onboarding waar we mee beginnen. We verwachten hier ongeveer een 2-3 tal dagen mee bezig te zijn. Dit is inclusief form validatie.
+
+### 3.3.2 Profiel Vervolledigen (1 week)
+
+Wanneer het inloggen en registratie gedeelte af is, zullen we naar het profiel vervolledigen gaan. Dit houdt in het registreren/linken van je voertuig. Aangezien we hiervoor de externe carconnect API gaan gebruiken, die we nog nooit gebruikt hebben, verwachten we dat we ongeveer een week hiermee bezig gaan zijn.
+
+### 3.3.3 Permissies ( < 1 dag)
+
+Als laatste bij de onboarding gaan we het permissies vragen regelen, dit is nodig zodat de app meldingen kan sturen naar de gebruiker. We verwachten hier minder dan een dag mee bezig te zijn
+
+## 3.4 Quick Reservatie (2 weken)
+
+Dit is het deel waarbij gebruikers een reservatie kunnen maken. Op deze pagina staan de beschikbare tijdsloten voor reservaties, met ook informatie over je eerstvolgende reservatie.  Ook ga je in dit deel je reservaties kunnen bewerken. Dit is 1 van de grotere onderdelen van de applicatie, hier schatten we een 2-tal weken mee bezig te zijn.
+
+  
+## 3.5 Custom Reservatie (2-3 weken)
+
+Bij de custom reservaties kunnen gebruikers hun eigen tijdsloten maken, dit gaat wat langer en wat lastiger zijn aangezien we ons eigen kalender systeem moeten gaan schrijven. Daarom denken we dat dit ongeveer 2 tot 3 weken zal duren.
+
+## 3.6 Verloop Laadbeurt (2 weken)
+
+Nadat het reserveren is afgerond zullen we beginnen aan het verloop van de laadbeurt, hier kan de gebruiker informatie zien over de huidige laadbeurt. Hiervoor gaan we uitzoeken hoe we een timer runnen, die zowel live update, maar ook onthouden wordt wanneer de applicatie afgesloten wordt, hier schatten we ook ongeveer 2 weken voor in
+
+## 3.6 Verloop Laadbeurt (2 weken)
+
+Nadat het reserveren is afgerond zullen we beginnen aan het verloop van de laadbeurt, hier kan de gebruiker informatie zien over de huidige laadbeurt. Hiervoor gaan we uitzoeken hoe we een timer runnen, die zowel live update, maar ook onthouden wordt wanneer de applicatie afgesloten wordt, hier schatten we ook ongeveer 2 weken voor in.
+
+## 3.7 Mijn Reservaties (2-3 dagen)
+
+Tot slot gaan we voor het MVP een pagina maken waar al je eigen reservaties op gezien kunnen worden. Hier verwachten we 2 tot 3 dagen mee bezig te zijn.
+
+## 3.8 Extra’s
+
+Wanneer we klaar zijn met het MVP, kunnen we beginnen aan de extra dingen voor de applicatie. 
+
+### 3.8.1 Leveling Systeem
+
+De eerste extra waar we aan beginnen is het leveling systeem, wanneer je goed gedrag vertoont, dat je punten bij krijgt, en als je slecht gedrag vertoont, zal je punten verliezen. 
+### 3.8.2 Instellingen
+
+Vervolgens beginnen we aan de instellingen.
