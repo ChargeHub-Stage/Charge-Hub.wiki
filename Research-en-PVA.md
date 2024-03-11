@@ -30,7 +30,7 @@ Voor shared view models gaan wij een library gebruiken genaamd [KMM-ViewModel](h
 
 ## 2.4 Networking
 
-Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is een framework dat puur opgebouwd is uit kotlin, ook wordt dit ondersteund door zowel iOS als Android. Het is een heel bekend networking framework dat ervoor zorgt dat er meer dan genoeg artikelen, tutorials en documentatie over is. Nog een voordeel van Ktor is dat het heel veel gebruik maakt van coroutines, dit zorgt ervoor dat wij ons daar geen zorgen over moeten maken. Ook kan Ktor voor betere CPU/I-O taken performance zorgen, dit komt omdat Kotlin extreem efficiënte concurrency support heeft. 
+Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is een framework dat puur opgebouwd is uit kotlin, ook wordt dit ondersteund door zowel iOS als Android. Het is een heel bekend networking framework dat ervoor zorgt dat er meer dan genoeg artikelen, tutorials en documentatie over is. Nog een voordeel van Ktor is dat het heel veel gebruik maakt van coroutines, dit zorgt ervoor dat wij ons daar geen zorgen over moeten maken. Ook kan Ktor voor betere CPU/IO taken performance zorgen, dit komt omdat Kotlin extreem efficiënte concurrency support heeft [Source](https://reflectoring.io/introduction-to-ktor/). 
 
 ## 2.5 Databases
 
