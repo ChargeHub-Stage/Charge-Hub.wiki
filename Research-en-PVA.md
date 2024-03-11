@@ -12,7 +12,7 @@ Er gaat ook een optie komen om het verloop van je laadbeurt te bekijken. Ook moe
 De focus van onze opdracht ligt bij het reservatie gedeelte van de applicatie.
 
 
-# 2 Technologiën
+# 2 Technologiëen
 
 In deze sectie gaan we de keuzes van technologieën bespreken die wij gaan gebruiken gedurende ons project. 
 
@@ -63,8 +63,7 @@ In deze sectie gaan we bespreken in welke volgorde we gaan werken, en hoelang we
 
 Het allereerste wat we gaan doen is het aanmaken en klaarzetten van ons project zodat we kunnen beginnen met programmeren. Hier verwachten we een uur mee bezig te zijn
 
-##   
-3.2 Componenten (1 dag)
+## 3.2 Componenten (1 dag)
 
 Om te beginnen gaan we alle componenten die in [figma](https://www.figma.com/file/aMaLSUfXzMWsFAR8Lg2OYV/Charge-Hub---Designs?type=design&node-id=331-4944&mode=design&t=CvTCnLeDD1mjZEKN-0) staan implementeren, dit zorgt ervoor dat we alles al ter beschikking hebben, en dat we niet “on the go” componenten moeten bijmaken. Hier verwachten we ongeveer een dag mee bezig te zijn.
 
