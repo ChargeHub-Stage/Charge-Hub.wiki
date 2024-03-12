@@ -61,7 +61,7 @@ TODO
 In deze sectie gaan we bespreken in welke volgorde we gaan werken, en hoelang we inschatten dat we er mee bezig zijn.  
 ## 3.1 Project Setup (1 week)
 
-Het allereerste wat we gaan doen is het aanmaken en klaarzetten van ons project zodat we kunnen beginnen met programmeren. Hier verwachten we een uur mee bezig te zijn
+Het allereerste wat we gaan doen is het aanmaken en klaarzetten van ons project zodat we kunnen beginnen met programmeren. Onder de project setup valt het gedeelte van Firebase opzetten, SQLDelight, Ktor, en tot slot ook Koin. We verwachten hier ongeveer een week mee bezig te zijn, omdat het redelijk wat dingen zijn die we klaar moeten zetten.
 
 ## 3.2 Componenten (1 dag)
 
