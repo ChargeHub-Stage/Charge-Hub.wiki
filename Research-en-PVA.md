@@ -96,10 +96,6 @@ Bij de custom reservaties kunnen gebruikers hun eigen tijdsloten maken, dit gaat
 
 Nadat het reserveren is afgerond zullen we beginnen aan het verloop van de laadbeurt, hier kan de gebruiker informatie zien over de huidige laadbeurt. Hiervoor gaan we uitzoeken hoe we een timer runnen, die zowel live update, maar ook onthouden wordt wanneer de applicatie afgesloten wordt, hier schatten we ook ongeveer 2 weken voor in.
 
-## 3.6 Verloop Laadbeurt (2 weken)
-
-Nadat het reserveren is afgerond zullen we beginnen aan het verloop van de laadbeurt, hier kan de gebruiker informatie zien over de huidige laadbeurt. Hiervoor gaan we uitzoeken hoe we een timer runnen, die zowel live update, maar ook onthouden wordt wanneer de applicatie afgesloten wordt, hier schatten we ook ongeveer 2 weken voor in.
-
 ## 3.7 Mijn Reservaties (2-3 dagen)
 
 Tot slot gaan we voor het MVP een pagina maken waar al je eigen reservaties op gezien kunnen worden. Hier verwachten we 2 tot 3 dagen mee bezig te zijn. Je zult de begin/eind tijden van je reservaties kunnen zien, maar ook aan welke paal je gereserveerd hebt. 
