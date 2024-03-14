@@ -34,7 +34,7 @@ Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is ee
 
 ## 2.5 Databases
 
-Als database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. De reden dat we geen realm gebruiken is omdat het een NoSQL database is. Room wordt ook niet gebruikt, maar de reden daarvoor is omdat dat niet ondersteund wordt door iOS.
+Als locale database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. De reden dat we geen realm gebruiken is omdat het een NoSQL database is. Room wordt ook niet gebruikt, maar de reden daarvoor is omdat dat niet ondersteund wordt door iOS. 
 
 De reden waarom SQLDelight zo goed is voor deze opdracht is omdat het typesafe code API's genereert op basis van je SQL statements. Dit is zeer handig voor complexe(re) operaties. SQLDelight is ook zeer efficiënt omdat het in runtime geen queries moet parsen en interpreteren [Source](https://www.baeldung.com/kotlin/sqldelight).
 
@@ -44,7 +44,7 @@ Tijdens ons project zullen we een aantal externe API’s/Tools moeten gebruiken,
 
 ### 2.6.1 Firebase
 
-Voor het inloggen en registreren, monitoren, enzovoorts gaan we gebruik maken van [Firebase](https://firebase.google.com/), dit is een heel bekend platform met een heel veel documentatie over alles wat ze aanbieden. 
+Voor hosted storage gaan we gebruik maken van [firebase](https://firebase.google.com/), dit is een service van google die van alles aanbied: hosted database, authentication, crashlytics, performance monitoring, application hosting, enzo. Firebase is erg gebruiksvriendelijk, het heeft een grote user-base en veel documentatie. 
 
 ### 2.6.2 Car Connect
 
