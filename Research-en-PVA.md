@@ -160,6 +160,31 @@ Tijdens ons project zullen we een aantal externe API’s/Tools moeten gebruiken,
 
 Voor hosted storage gaan we gebruik maken van [firebase](https://firebase.google.com/), dit is een service van google die van alles aanbied: hosted database, authentication, crashlytics, performance monitoring, application hosting, enzo. Firebase is erg gebruiksvriendelijk, het heeft een grote user-base en veel documentatie. 
 
+#### 2.6.1.1 Firestore
+
+Firestore is een document based database, deze maakt gebruik van collections en documents. Een collection kun je vergelijken met een table, zo kun je bijvoorbeeld een collection "USERS" hebben, deze heeft dan meerdere documents, elke document heeft dan data over een specifieke user. Documents hebben en id, deze is een string en kun je laten auto-generate door firebase of je kan deze zelf toedienen. Vanaf dan ben je vrij om te doen wat je wilt, documents die tot de zelfde collection behoren kunnen allemaal verschillend zijn, deze hebben dus geen vaste structuur zoals in een sql database.
+
+Om te beginnen met firestore initializeer je eerst firestore. Als we dan een nieuw user willen toevoegen aan de database kunnen we de volgende code gebruiken. We zullen het gemakkelijk houden en user aanmaken met een naam en email.
+
+```kotlin
+data class User {
+    val name: String,
+    val email: String
+}
+
+class FirestoreExample {
+    private val firestore = Firebase.firestore
+    
+    // Let firebase auto-generate an id
+    firestore.collection("Collection name").add(User(name="John", email="John.Doe@gmail.com"))
+
+    // Give the document your own id
+    firestore.collection("Collection name").document("custom id").set(User(name="John", email="John.Doe@gmail.com"))
+}
+```
+
+#### 2.6.1.2 Authentication
+
 ### 2.6.2 Car Connect
 
 Voor het linken van auto’s, gaan we de [carconnect API](https://www.carconnect.io/) gebruiken. Ook kunnen we met deze api gebruik maken van andere services. 
