@@ -76,7 +76,7 @@ Now, if want to modify the state, we can simply do
 
 ```swift
 Button(
-   state.vin = "Updated"
+   state.description = "Updated"
    print(state.description) // This prints the update state value, which is "Updated"
  }) {
    Text("Test Click!")
