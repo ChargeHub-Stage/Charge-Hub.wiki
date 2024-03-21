@@ -112,11 +112,11 @@ Het zetten van de packageName is heel belangrijk, want SQLDelight gaat zoeken na
 
 In je **Shared** folder van het project, ga je naar je **commonMain** sourceSet, en maak je een nieuwe folder genaamd "sqldelight" aan. Het is **HEEL** belangrijk dat je dit NIET in de Kotlin subfolder doet, maar rechtstreeks in de "commonMain", zo hoort het er uit te zien.
 
-<img width="466" alt="image" src="https://github.com/ChargeHub-Stage/Charge-Hub/assets/91054329/98b34f1f-19f9-463c-90b0-da5e27b3a8f2">
+<img width="466" alt="image" src="https://github.com/ChargeHub-Stage/Charge-Hub/assets/91054329/98b34f1f-19f9-463c-90b0-da5e27b3a8f2"> <br />       
 Vervolgens maak je een .sq file aan met hoe je de tabel wilt noemen, bijvoorbeeld "TestTabel", dan noem je de file
 "TestDatabase.sq". Zorg wel dat dit in de juiste packages zit! Voor dit voorbeeld zou de filestructuur er zo uitzien.
-```
-Shared
+
+```Shared
   src
     commonMain
        kotlin
@@ -125,6 +125,7 @@ Shared
              queries
                 TestDatabase.sq
 ```
+
 In die file ga je je queries kunnen schrijven, bijvoorbeeld.
 ```sql
 CREATE TABLE TestTabel (
@@ -147,9 +148,8 @@ class TestDatabase(sqlDriver: SQLDriver) {
     fun insert(value: String) {
       query.createEntry(value)
     }
-
 }
-
+```
 
 
 ## 2.6 API’s / Tools
