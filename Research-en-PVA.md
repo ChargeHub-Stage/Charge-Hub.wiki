@@ -28,6 +28,53 @@ Voor de dependency injection gaan we het [Koin](https://insert-koin.io/) framewo
 
 Voor shared view models gaan wij een library gebruiken genaamd [KMM-ViewModel](https://github.com/rickclephas/KMM-ViewModel). Dit is een zeer goed gedocumenteerde library die ervoor zorgt dat we de viewmodels tussen iOS en Android kunnen delen. De reden dat we voor dit gekozen hebben is omdat er zeer goede documentatie voor is, en ook zijn er artikelen over te vinden, over het algemeen lijkt dit ook een zeer goed onderhouden library te zijn.
 
+### Implementatie
+
+In deze sectie gaan we uitleggen hoe je het KMM ViewModel systeem implementeert zodat je 1 shared viermodel en state kan hebben.
+Om te beginnen ga je je viermodel aanmaken in de Shared folder, het maakt niet uit waar precies, zolang je dit maar in de Shared folder doet onder de Kotlin subfolder. Die class laat je dan de KMMViewModel class extenden. 
+
+
+`class MyTestViewModel : KMMViewModel()`
+
+Om dit te kunnen accessen in Swift, voor iOS, maak je een file aan in je iOS App source set. Die noem je "KMMViewModel", dit is een swift file. In die file voeg je dit toe.
+
+`import KMMViewModelCore
+import Shared
+
+extension Kmm_viewmodel_coreKMMViewModel: KMMViewModel { }
+`
+
+Dit gaat er voor zorgen dat je je view models kan accessen in swift. Wanneer dit gedaan is, maak je een State data class aan, ook dit gebeurd in de **Shared** folder van je project. Dit kan er uitzien als volgt
+
+`data class MyTestUiState(val description: String = "Wow, this is amazing")`
+
+Vervolgens gaan we naar de iOS App source set, en maken we een component aan, dit is een klein voorbeeld om knop te maken die de description naar de console print.
+
+`
+struct DisplayView: View {
+   @StateViewModel var viewModel = MyTestViewModel()
+   
+   var body: some View {
+      let state = viewModel.state.value as! MyTestUiState
+      Button(
+            print(state.description) // This prints the current state value, which is "Wow, this is amazing" 
+        }) {
+            Text("Test Click!")
+      }
+   } 
+}
+`
+Now, if want to modify the state, we can simply do 
+
+`
+Button(
+   state.vin = "Updated"
+   print(state.description) // This prints the update state value, which is "Updated" 
+ }) {
+   Text("Test Click!")
+ }
+` 
+
 ## 2.4 Networking
 
 Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is een framework dat puur opgebouwd is uit kotlin, ook wordt dit ondersteund door zowel iOS als Android. Het is een heel bekend networking framework dat ervoor zorgt dat er meer dan genoeg artikelen, tutorials en documentatie over is. Nog een voordeel van Ktor is dat het heel veel gebruik maakt van coroutines, dit zorgt ervoor dat wij ons daar geen zorgen over moeten maken. Ook kan Ktor voor betere CPU/IO taken performance zorgen, dit komt omdat Kotlin extreem efficiënte concurrency support heeft [Source](https://reflectoring.io/introduction-to-ktor/). 
