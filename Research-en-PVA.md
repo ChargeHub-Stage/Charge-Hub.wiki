@@ -193,7 +193,80 @@ Voor het linken van auto’s, gaan we de [carconnect API](https://www.carconnect
 
 TODO
 
-**
+## 2.8 Sharing Resources
+Om het leven wat makkelijker te maken, en de string resources wat overzichtelijker gebruiken we een library genaamd [moko-resources](https://github.com/icerockdev/moko-resources). 
+
+Om te beginnen moet je heel wat toevoegen aan je build.gradle files. Voeg de volgende entries toe in de version catalog.
+```toml
+
+[versions]
+resourcesGenerator = "0.23.0"
+mokoGraphics = "0.9.0"
+
+[libraries]
+resources = { module = "dev.icerock.moko:resources", version.ref = "resourcesGenerator" }
+graphics = { module = "dev.icerock.moko:graphics", version.ref = "mokoGraphics" }
+resources-compose = { module = "dev.icerock.moko:resources-compose", version.ref = "resourcesGenerator" }
+resources-generator = { module = "dev.icerock.moko:resources-generator", version.ref = "resourcesGenerator" }
+resources-test = { module = "dev.icerock.moko:resources-test", version.ref = "resourcesGenerator" }
+```
+
+Vervolgens ga je naar de root build.gradle.kts file en voeg je dit toe.
+
+```gradle
+buildscript {
+    repositories {
+        gradlePluginPortal()
+    }
+
+    dependencies {
+        classpath(libs.resources.generator)
+    }
+}
+
+
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+```
+
+Dat is alles wat we moeten toevoegen in de root gradle file. Als dit gedaan is kan je je project syncen. Vervolgens ga je naar de build.gradle file van je **shared** sourceSet. Daar voeg je dit toe in het "plugins" blok.
+
+```gradle
+    id("dev.icerock.mobile.multiplatform-resources")
+```
+
+Daarna, voeg je dit toe 
+```gradle
+listOf(
+        iosX64(),
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+            export(libs.resources)
+            export(libs.graphics)
+        }
+    }
+```
+
+Dit zou er grotendeels al moeten staan, voeg alleen de "export" lijntjes toe. Wanneer dat gedaan is, scroll je naar onder en ga je naar de commonMain sourceSet dependencies, en daar voeg je dit toe.
+```gradle
+ api(libs.resources)
+ api(libs.resources.compose)
+ implementation(libs.resources.test)
+```
+
+Tot slot, onderaan in je file, voeg je dit toe. Zorg dat je package overeenkomt met je echte package!
+```gradle
+multiplatformResources {
+    multiplatformResourcesPackage = "com.wisemen.chargehub"
+    multiplatformResourcesClassName = "SharedRes"
+}
+```
 
 # 3 Timeline
 
