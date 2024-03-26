@@ -228,6 +228,7 @@ allprojects {
     repositories {
         mavenCentral()
         google() // Dit is heel belangrijk, anders kan gradle je andere dependencies niet vinden
+        maven("https://maven.pkg.jetbrains.space/public/p/compose/dev") // Dit is heel belangrijk, anders kan gradle je andere dependencies niet vinden
     }
 ```
 
