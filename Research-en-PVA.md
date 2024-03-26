@@ -280,16 +280,16 @@ androidMain {
 Daaronder voeg je dit nog toe voor iOS, wanneer ik dit niet doe, wordt de iosMain sourceSet een gewone folder en niet meer gezien als sourceSet, en dit lost het op.
 ```gradle
 val iosX64Main by getting
-        val iosArm64Main by getting
-        val iosSimulatorArm64Main by getting
+val iosArm64Main by getting
+val iosSimulatorArm64Main by getting
 
-        val iosMain by creating {
-            dependsOn(commonMain.get())
-            iosX64Main.dependsOn(this)
-            iosArm64Main.dependsOn(this)
-            iosSimulatorArm64Main.dependsOn(this)
-            dependencies {...}
-        }
+val iosMain by creating {
+    dependsOn(commonMain.get())
+    iosX64Main.dependsOn(this)
+    iosArm64Main.dependsOn(this)
+    iosSimulatorArm64Main.dependsOn(this)
+    dependencies {...}
+  }
 ```
 Daarna ga je naar je "shared" sourceSet, en maak je een nieuwe folder aan in je commonMain folder. Doe dit **buiten** het Kotlin folder. Klik op "resources". Vervolgens maak je in die resources folder een folder aan "MR/base" dit maakt een geneste folder in MR. Daar maak je een strings.xml file aan met het volgende content.
 <img width="439" alt="image" src="https://github.com/ChargeHub-Stage/Charge-Hub/assets/91054329/cdc28236-8832-47f5-abfa-1d821ef79481">
