@@ -334,6 +334,21 @@ en zo voor android.
  single { Strings(get()) }
 ```
 
+To use this in Android, we can simply do this
+```kotlin
+@Composable
+fun SharedStrings() {
+  val strings: Strings by inject(Strings::class.java)
+  Text(text =  strings.get(SharedRes.strings.hello_world))
+}
+```
+
+To use it in Swift, we can do this.
+```swift
+
+
+```
+
 # 3 Timeline
 
 In deze sectie gaan we bespreken in welke volgorde we gaan werken, en hoelang we inschatten dat we er mee bezig zijn.  
