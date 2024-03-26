@@ -198,7 +198,6 @@ Om het leven wat makkelijker te maken, en de string resources wat overzichtelijk
 
 Om te beginnen moet je heel wat toevoegen aan je build.gradle files. Voeg de volgende entries toe in de version catalog.
 ```toml
-
 [versions]
 resourcesGenerator = "0.23.0"
 mokoGraphics = "0.9.0"
@@ -228,6 +227,7 @@ buildscript {
 allprojects {
     repositories {
         mavenCentral()
+        google() // Dit is heel belangrijk, anders kan gradle je andere dependencies niet vinden
     }
 ```
 
@@ -269,6 +269,8 @@ multiplatformResources {
 ```
 
 Daarna ga je naar je "shared" sourceSet, en maak je een nieuwe folder aan in je commonMain folder. Doe dit **buiten** het Kotlin folder. Klik op "resources". Vervolgens maak je in die resources folder een folder aan "MR/base" dit maakt een geneste folder in MR. Daar maak je een strings.xml file aan met het volgende content.
+<img width="439" alt="image" src="https://github.com/ChargeHub-Stage/Charge-Hub/assets/91054329/cdc28236-8832-47f5-abfa-1d821ef79481">
+
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
