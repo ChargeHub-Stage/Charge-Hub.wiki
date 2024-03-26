@@ -268,6 +268,69 @@ multiplatformResources {
 }
 ```
 
+Daarna ga je naar je "shared" sourceSet, en maak je een nieuwe folder aan in je commonMain folder. Doe dit **buiten** het Kotlin folder. Klik op "resources". Vervolgens maak je in die resources folder een folder aan "MR/base" dit maakt een geneste folder in MR. Daar maak je een strings.xml file aan met het volgende content.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<resources>
+    <string name="hello_world">Hello World</string>
+    <string name="hello_x">Hello %s</string>
+</resources>
+```
+
+
+Vervolgens ga je naar de "kotlin" folder in je "shared" sourceSet, en daar maak je een expect class Strings aan, dat ziet er zo uit.
+```kotlin
+ expect class Strings {
+    fun get(id: StringResource, args: List<Any>) : String
+}
+```
+Rechterklik op Strings, en voeg de implementatie toe voor iosMain en androidMain.  
+Voor de iOS implementatie ziet het er zo uit
+
+```kotlin
+actual class Strings {
+    actual fun get(
+        id: StringResource,
+        args: List<Any>
+    ): String {
+        return if (args.isEmpty()) {
+            StringDesc.Resource(id).localized()
+        } else {
+            id.format(*args.toTypedArray()).localized()
+        }
+    }
+}
+```
+
+en voor android ziet het er zo uit
+```kotlin
+actual class Strings(private val context: Context) {
+
+    actual fun get(
+        id: StringResource,
+        args: List<Any>
+    ): String {
+       return if (args.isEmpty()) {
+           StringDesc.Resource(id).toString(context = context)
+       } else  {
+           id.format(*args.toTypedArray()).toString(context)
+       }
+    }
+}
+
+```
+
+Vervolgens moeten we het nog registeren in Koin zodat we dit kunnen injecten, dit doe je zo voor iOS
+```kotlin
+ single { Strings() }
+```
+en zo voor android.
+```kotlin
+ single { Strings(get()) }
+```
+
 # 3 Timeline
 
 In deze sectie gaan we bespreken in welke volgorde we gaan werken, en hoelang we inschatten dat we er mee bezig zijn.  
