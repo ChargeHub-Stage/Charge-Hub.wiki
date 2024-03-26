@@ -334,7 +334,7 @@ en zo voor android.
  single { Strings(get()) }
 ```
 
-To use this in Android, we can simply do this
+Om het in android te gebruiken doen we dit.
 ```kotlin
 @Composable
 fun SharedStrings() {
@@ -343,9 +343,20 @@ fun SharedStrings() {
 }
 ```
 
-To use it in Swift, we can do this.
-```swift
+Voor swift doen we het zo.
 
+Eerst maken we in de **shared** commonMain een "Helper" class aan, bijvoorbeeld
+```kotlin
+class StringsHelper : KoinComponent {
+    private val strings: ResourceStrings by inject()
+
+    fun getResourceStrings(): ResourceStrings = strings
+}
+```
+Vervolgens in Swift doen we dit.
+```swift
+let strings = StringsHelper().getResourceStrings()
+Text(strings.get(id: SharedRes.strings().hello_world, args: []))
 
 ```
 
