@@ -162,47 +162,80 @@ Voor hosted storage gaan we gebruik maken van [firebase](https://firebase.google
 
 #### 2.6.1.1 Firestore
 
-Firestore is een document based database, deze maakt gebruik van collections en documents. Een collection kun je vergelijken met een table, zo kun je bijvoorbeeld een collection "USERS" hebben, deze heeft dan meerdere documents, elke document heeft dan data over een specifieke user. Documents hebben en id, deze is een string en kun je laten auto-generate door firebase of je kan deze zelf toedienen. Vanaf dan ben je vrij om te doen wat je wilt, documents die tot de zelfde collection behoren kunnen allemaal verschillend zijn, deze hebben dus geen vaste structuur zoals in een sql database.
+Firestore is een document based database, deze maakt gebruik van collections en documents. Collecties en documents kun je vergelijken met tables en rows in een sql database. In tegenstelling tot meeste databases zijn documents in een collectie loosely coupled, wat wil zeggen dat documents in dezelfde collectie niet dezelfde attributen moeten hebben.
+
+Om te beginnen met firestore in kotlin multiplatform begin je met de een nieuw project aan te maken in de firebase console, vervolgens voeg je android en ios toe aan je app, de files die je krijgt plaats je in de scr folder van androidApp en iosApp folder van iosApp respectievelijke. Verder voeg je de dependency van [gitlive](https://github.com/GitLiveApp/firebase-kotlin-sdk) toe aan de build.gradle file van de shared folder, ```implementation("dev.gitlive:firebase-firestore:$version")```, dit is een wrapper rond de standaard sdks van firebase om ervoor te zorgen dat je firebase in de shared folder kan gebruiken en niet aparte implementaties moet maken voor android en ios.
+Dan kunnen we nu beginnen met het gebruiken van firestore, om alles overzichtelijk te houden hebben wij een repository gemaakt voor elke table in ons data model. Als voorbeeld gaan we een collectie maken om data van onze gebruikers op te slaan.
 
 ```kotlin
-data class User {
-    val id: String,
-    val name: String,
-    val email: String,
-    val password: String
-}
+import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.firestore.firestore
 
-class FirestoreExample {
+class UserRepository {
+    companion object { const val user_collection = "USERS" }
     private val firestore = Firebase.firestore
-    
-    // Let firebase auto-generate an id
-    suspend fun create(request: User) {
-        firestore.collection("Collection name").add(request)
+}
+```
+Onze gebruikers hebben een email, naam en leeftijd.
+```kotlin
+@Serializable
+data class User {
+    val email: String,
+    val name: String,
+    val age: Int
+}
+```
+Om te beginnen zullen we een gebruiker toevoegen. Dit kan met een auto-generated id of eentje die je zelf meegeeft.
+```kotlin
+class userRepository {
+    // auto-generated id
+    suspend fun create(user: User) {
+        firestore(user_collection).add(user)
     }
 
-    // Give the document your own id
-    suspend fun create(request: User) {
-        firestore.collection("Collection name").document("custom id").set(request)
+    // custom id
+    suspend fun create(user: User, id: String) {
+        firestore(user_collection).document(id).set(user)
     }
-    
-    // Get all documents in the given collection
-    suspend fun getAll() {
-        firestore.collection("Collection name").get()
-    }
-
-    // Get a specific document by id, firetore id's are strings
-    suspend fun getById(id: String) {
-        firestore.collection("Collection name").document(id).get()
+}
+```
+Als we dan we 1 of meerdere gebruikers willen opvragen kunnen we het volgende doen.
+```kotlin
+class UserRepository {
+    suspend fun getAll(): List<User> {
+        return firestore.collection(user_collection).get().documents.map<DocumentSnapshot, User> { it.data() }
     }
 
-    // Update a specific document by id
-    suspend fun update(request: User) {
-        firestore.collection("Collection name").document(id).update(request)
+    suspend fun getById(id: String): User {
+        return firestore.collection(user_collection).document(id).get().data()
     }
+}
+```
+De .get() functie gaat een QuerySnapshot of DocumentSnapshot geven afhankelijk of het 1 of meerdere documenten zijn. Wanneer we 1 document opvragen kunnen we .data() gebruiken om dit om te zetten naar het document dat we willen, ```@Serializable``` helpt hier. Wanneer we meerdere documenten opvragen gebruiken we .documents om de QuerySnapshot om te zetten naar een List van DocumentSnapshot, en op deze list kunnen we dan een map doen om de DocumentSnapshot om te zetten naar ons data model.
 
-    // Delete a specific document by id
-    suspend fun delete() {
-        firestore.collection("Collection name").document(id).delete()
+Nu willen we een document updaten, dit kunnen we makkelijk doen door het document met de juiste id te vinden en de .update() functie te gebruiken met een instantie van de class met de juiste waarden.
+```kotlin
+class UserRepository {
+    suspend fun update(user: User, id: String) {
+        firestore.collection(user_collection).document(id).update(user)
+    }
+}
+```
+Als laatst van de basic crud functies gaan we een gebruiker verwijderen, dit is erg voor de hand liggend.
+```kotlin
+class UserRepository {
+    suspend fun delete(id: String) {
+        firestore.collection(user_collection).document(id).delete()
+    }
+}
+```
+Met deze basic crud alleen gaan we het natuurlijk niet redden, daarom kun je dus ook specifiekere queries doen, we willen bijvoorbeeld alleen de gebruikers die ouder zijn als 18.
+```kotlin
+class UserRepository {
+    suspend get(age: Int): List<User> {
+        firestore.collection(user_collection).where {
+            "age" greaterThan age
+        }.get().documents.map<DocumentSnapshot, User> { it.data() }
     }
 }
 ```
