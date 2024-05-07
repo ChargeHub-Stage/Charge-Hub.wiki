@@ -242,6 +242,26 @@ class UserRepository {
 
 #### 2.6.1.2 Authentication
 
+Authentication met firebase auth is zeer gemakkelijk. Je begint met Firebase te instantieeren, daarna kun je heel gemakkelijk registreren of inloggen door een email en paswoord mee te geven met de functies. Firebase.auth slaat in local storage op welke gebruiker is ingelogd.
+```kotlin
+class FirebaseRepository {
+    private val auth = Firebase.auth
+
+    suspend fun login(email: String, password: String, onSuccess: suspend () -> Unit) {
+        auth.signInWithEmailAndPassword(email, password)
+        onSuccess()
+    }
+
+    suspend fun register(email: String, password: String, onSuccess: suspend () -> Unit) {
+        auth.createUserWithEmailAndPassword(email, password)
+        onSuccess()
+    }
+
+    fun getCurrentUserUid(): String = auth.currentUser?.uid ?: ""
+}
+```
+Firebase authentication houd alleen het email en paswoord bij, als je meer informatie van een gebruiker wilt opslaan zul je zelf een gebruiker in firestore moeten opslaan. Wanneer je dan een nieuwe gebruiker registreert is het aangeraden om de firebase auth uid van de gebruiker op te vragen en deze te gebruiken als id voor het document van de user, dit maakt het makkelijk om de firestore user te linken aan de firebase auth user.
+
 ### 2.6.2 Car Connect
 
 Voor het linken van auto’s, gaan we de [carconnect API](https://www.carconnect.io/) gebruiken. Ook kunnen we met deze api gebruik maken van andere services. 
