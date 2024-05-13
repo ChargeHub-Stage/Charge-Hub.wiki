@@ -299,9 +299,6 @@ Firebase authentication houd alleen het email en paswoord bij, als je meer infor
 
 Voor het linken van auto’s, gaan we de [carconnect API](https://www.carconnect.io/) gebruiken. Ook kunnen we met deze api gebruik maken van andere services. 
 
-## 2.8 Testing
-
-TODO
 
 ## 2.8 Sharing Resources
 Om het leven wat makkelijker te maken, en de string resources wat overzichtelijker gebruiken we een library genaamd [moko-resources](https://github.com/icerockdev/moko-resources). 
@@ -491,6 +488,14 @@ let strings = StringsHelper().getResourceStrings()
 Text(strings.get(id: SharedRes.strings().hello_world, args: []))
 
 ```
+
+# 2.9 Actual/Expect classes en functions
+[Source 1](https://kotlinlang.org/docs/multiplatform-expect-actual.html#rules-for-expected-and-actual-declarations)
+
+In de common source set in de Shared folder,  kan je functions, classes, interfaces, enumerations, or annotations maken. Als je die markeert als "expect",  dan wordt dat de "expected declaration of your construct". Je "expect" constructs mogen geen implementatie hebben. Vervolgens wordt er dan voor elk platform een implementatie verwacht van de "expected declaration". Indien je dat niet doet, dan krijg je compile-time errors. In de andere source sets maak je dezelfde declaratie aan, maar in de plaats van het te markeren als "expect", markeer je het als een "actual", dit is de "actual implementation". Hier ga je dan de platform specifieke code en logica schrijven voor deze declaratie.
+
+Tijdens de compilatie van een specifiek target (iOS of Android bijvoorbeeld), probeert de compiler voor elke "expect" een "actual" te zoeken. Daarom is het belangrijk dat ook de package name overeen komt met waar de "expect" class zich bevind.
+ 
 
 # 3 Timeline
 
