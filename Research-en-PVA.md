@@ -16,7 +16,7 @@ De focus van onze opdracht ligt bij het reservatie gedeelte van de applicatie.
 
 In deze sectie gaan we de keuzes van technologieën bespreken die wij gaan gebruiken gedurende ons project. 
 
-## KMP vs Flutter
+## 2.1 KMP vs Flutter
 [Source 1](https://www.linkedin.com/pulse/flutter-vs-kotlin-multiplatform-mobile-kmm-which-one-should-onalo-dbewf#:~:text=Flutter%3A%20Flutter%20supports%20both%20Android,lies%20in%20mobile%20app%20development.)
 
 Flutter en Kotlin worden beide gebruikt voor cross-platform applicatie ontwikkeling, waar flutter gebruik maakt van Dart, maakt KMP gebruik van Kotlin.
@@ -113,6 +113,18 @@ Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is ee
 Als locale database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. De reden dat we geen realm gebruiken is omdat het een NoSQL database is. Room wordt ook niet gebruikt, maar de reden daarvoor is omdat dat niet ondersteund wordt door iOS. 
 
 De reden waarom SQLDelight zo goed is voor deze opdracht is omdat het typesafe code API's genereert op basis van je SQL statements. Dit is zeer handig voor complexe(re) operaties. SQLDelight is ook zeer efficiënt omdat het in runtime geen queries moet parsen en interpreteren [Source](https://www.baeldung.com/kotlin/sqldelight).
+
+Room VS SQLDelight
+[Source 1](https://medium.com/huawei-developers/roomdb-vs-sqlite-exploring-database-options-for-android-development-1120151e6737)
+[Source 2](https://stackoverflow.com/questions/65425352/sqldelight-slow-performance-compared-to-room)
+
+Room staat bekend voor heel goede performance optimalisaties door het onderliggend gebruik van SQLite. SQLDelight doet aan compile-time query verificatie, dit zorgt voor het elimineren van runtime errors. Ook wordt LiveData en RxJava ondersteund door room, dit zorgt voor efficiënte data observatie voor de synchronisatie van UI.
+
+De focus van SQLDelight ligt bij het genereren van type-safe API gebaseerd op je SQL queries. Het bied niet dezelfde optimalisaties aan als Room, maar je kan wel instellen dat het zo sneller wordt dan origineel, dat moet je doen op de plaats waar je de SQLDelight AndroidDriver configureert.
+
+Room gebruikt veel annotaties voor basis operaties, dit zorgt ervoor dat je veel boiler plate code niet opnieuw en opnieuw moet schrijven, dit is zeker een groot pluspunt. Bij SQLDelight moet je zelf je queries schrijven, gebaseerd op die queries wordt er automatisch Kotlin code gegenereerd, dus het kan heel herhalend worden als je veel soortgelijke queries hebt. 
+
+In conclusie, Room is zeker aan te raden doordat je heel abstract kan werken, en door de geweldige performance. SQLDelight is aan te raden wanneer je focus ligt op een echte type-safe aanpak en volledige controle over de queries die je schrijft.
 
 ### SQLDelight implementatie
 
