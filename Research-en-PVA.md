@@ -496,6 +496,12 @@ In de common source set in de Shared folder,  kan je functions, classes, interfa
 
 Tijdens de compilatie van een specifiek target (iOS of Android bijvoorbeeld), probeert de compiler voor elke "expect" een "actual" te zoeken. Daarom is het belangrijk dat ook de package name overeen komt met waar de "expect" class zich bevind.
  
+## 2.10 Hoe werken swift libraries met Kotlin.
+Als we in de iosMain zitten in de Shared folder, dan hebben we toegang tot Swift classes, hoe werkt dit? Dit komt allemaal door de swift annotatie **_ @objc_**, die zorgt ervoor dat classes, structures, protocollen, enumeraties, enzovoorts worden blootgesteld aan Objective-C.
+
+Omdat Kotlin en Native beide werken met Objective-C, wilt dit zeggen dat die classes dus gebruikt kunnen worden vanuit Kotlin. De swift compiler, namelijk swift compiled te files in de iOS folder. Dan maakt de Kotlin laag een extra laag aan bindings, die laag zorgt ervoor dat Kotlin met swift communiceren.
+
+Het komt er dus op neer dat alles dat de @objc annotatie heeft gecompileerd wordt naar Objective-C, en dat wordt dan terug gecompileerd naar Kotlin in de iosMain folder. 
 
 # 3 Timeline
 
