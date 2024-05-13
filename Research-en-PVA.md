@@ -489,7 +489,7 @@ Text(strings.get(id: SharedRes.strings().hello_world, args: []))
 
 ```
 
-# 2.9 Actual/Expect classes en functions
+## 2.9 Actual/Expect classes en functions
 [Source 1](https://kotlinlang.org/docs/multiplatform-expect-actual.html#rules-for-expected-and-actual-declarations)
 
 In de common source set in de Shared folder,  kan je functions, classes, interfaces, enumerations, or annotations maken. Als je die markeert als "expect",  dan wordt dat de "expected declaration of your construct". Je "expect" constructs mogen geen implementatie hebben. Vervolgens wordt er dan voor elk platform een implementatie verwacht van de "expected declaration". Indien je dat niet doet, dan krijg je compile-time errors. In de andere source sets maak je dezelfde declaratie aan, maar in de plaats van het te markeren als "expect", markeer je het als een "actual", dit is de "actual implementation". Hier ga je dan de platform specifieke code en logica schrijven voor deze declaratie.
