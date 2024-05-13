@@ -16,15 +16,36 @@ De focus van onze opdracht ligt bij het reservatie gedeelte van de applicatie.
 
 In deze sectie gaan we de keuzes van technologieën bespreken die wij gaan gebruiken gedurende ons project. 
 
-## 2.1 Shared Logic, Native UI
+## KMP vs Flutter
+[Source 1](https://www.linkedin.com/pulse/flutter-vs-kotlin-multiplatform-mobile-kmm-which-one-should-onalo-dbewf#:~:text=Flutter%3A%20Flutter%20supports%20both%20Android,lies%20in%20mobile%20app%20development.)
+
+Flutter en Kotlin worden beide gebruikt voor cross-platform applicatie ontwikkeling, waar flutter gebruik maakt van Dart, maakt KMP gebruik van Kotlin.
+
+### 2.1.1 Architectuur
+Flutter maakt gebruik van een "reactive" framework, waar een volledige UI opnieuw wordt getekend wanneer een "state" veranderd. KMP bied een iets uitgebreider platform aan, je kan business logica, data models, networking code, etc delen. Niet alleen dat, maar je kan ook nog Native UI maken.
+
+### 2.1.2 Development Environment
+Flutter bied een goede omgeving aan, je kan hotreloaden zodat je niet je applicatie moet herstarten om de veranderingen te zien, dit kan uiteraard een hoop tijd uitsparen. KMP is ge-integreerd in Android Studio, wat enorm hard lijkt op IntelIJ van Jetbrains, dit zorgt voor een heel bekende omgeving.
+
+### 2.1.3 Performance
+Flutter heeft over het algemeen een redelijk goede performance aangezien de code meteen gecompileerd wordt naar de native code. Als je werkt met complexere UI's dan zul je waarschijnlijk wel nog extra optimalisaties moeten toevoegen.
+
+KMP deelt de business logica, over het algemeen heeft dit geen grote impact op de performance, de platform specifieke UI zorgt ervoor dat de app een goede performance heeft.
+
+### 2.1.4 Complexere UI's
+Flutter is een goede keuze voor complexe UI, aangezien het een goede library bevat met veel customisable widgets. KMP kan ook goed gebruikt worden voor complexe UI, maar is vooral handiger wanneer de UI echt specifiek native moet zijn.
+
+
+
+## 2.2 Shared Logic, Native UI
 
 Wij hebben gekozen voor de optie van shared logic en native UI omdat hier veel meer support voor is, het is veel makkelijker om artikelen/tutorials te vinden over dit onderwerp. Ook is het een voordeel dat we nu voor beide native libraries kunnen gebruiken. Compose multiplatform is ook nog nieuw en is op dit moment nog in alpha. 
 
-## 2.2 Dependency Injection
+## 2.3 Dependency Injection
 
 Voor de dependency injection gaan we het [Koin](https://insert-koin.io/) framework gebruiken. Dit is over het algemeen een heel goed framework, en wordt ook veel gebruikt. Het ondersteunt ook Native UI in Kotlin Multi-Platform.
 
-## 2.3 View Models
+## 2.4 View Models
 
 Voor shared view models gaan wij een library gebruiken genaamd [KMM-ViewModel](https://github.com/rickclephas/KMM-ViewModel). Dit is een zeer goed gedocumenteerde library die ervoor zorgt dat we de viewmodels tussen iOS en Android kunnen delen. De reden dat we voor dit gekozen hebben is omdat er zeer goede documentatie voor is, en ook zijn er artikelen over te vinden, over het algemeen lijkt dit ook een zeer goed onderhouden library te zijn.
 
@@ -83,11 +104,11 @@ Button(
  }
 ```
 
-## 2.4 Networking
+## 2.5 Networking
 
 Voor het netwerken gaan we gebruikmaken van [Ktor](https://ktor.io/). Ktor is een framework dat puur opgebouwd is uit kotlin, ook wordt dit ondersteund door zowel iOS als Android. Het is een heel bekend networking framework dat ervoor zorgt dat er meer dan genoeg artikelen, tutorials en documentatie over is. Nog een voordeel van Ktor is dat het heel veel gebruik maakt van coroutines, dit zorgt ervoor dat wij ons daar geen zorgen over moeten maken. Ook kan Ktor voor betere CPU/IO taken performance zorgen, dit komt omdat Kotlin extreem efficiënte concurrency support heeft [Source](https://reflectoring.io/introduction-to-ktor/). 
 
-## 2.5 Databases
+## 2.6 Databases
 
 Als locale database gaan we [SQLDelight](https://github.com/cashapp/sqldelight) gebruiken. SQLDelight is over het algemeen redelijk bekend, en heeft enorm veel documentatie en tutorials beschikbaar. Ook wordt dit gebruikt in een officiële tutorial van JetBrains zelf. De reden dat we geen realm gebruiken is omdat het een NoSQL database is. Room wordt ook niet gebruikt, maar de reden daarvoor is omdat dat niet ondersteund wordt door iOS. 
 
@@ -152,15 +173,15 @@ class TestDatabase(sqlDriver: SQLDriver) {
 ```
 
 
-## 2.6 API’s / Tools
+## 2.7 API’s / Tools
 
 Tijdens ons project zullen we een aantal externe API’s/Tools moeten gebruiken, in deze sectie gaan we deze bespreken.
 
-### 2.6.1 Firebase
+### 2.7.1 Firebase
 
 Voor hosted storage gaan we gebruik maken van [firebase](https://firebase.google.com/), dit is een service van google die van alles aanbied: hosted database, authentication, crashlytics, performance monitoring, application hosting, enzo. Firebase is erg gebruiksvriendelijk, het heeft een grote user-base en veel documentatie. 
 
-#### 2.6.1.1 Firestore
+#### 2.7.1.1 Firestore
 
 Firestore is een document based database, deze maakt gebruik van collections en documents. Collecties en documents kun je vergelijken met tables en rows in een sql database. In tegenstelling tot meeste databases zijn documents in een collectie loosely coupled, wat wil zeggen dat documents in dezelfde collectie niet dezelfde attributen moeten hebben.
 
@@ -240,7 +261,7 @@ class UserRepository {
 }
 ```
 
-#### 2.6.1.2 Authentication
+#### 2.7.1.2 Authentication
 
 Authentication met firebase auth is zeer gemakkelijk. Je begint met Firebase te instantieeren, daarna kun je heel gemakkelijk registreren of inloggen door een email en paswoord mee te geven met de functies. Firebase.auth slaat in local storage op welke gebruiker is ingelogd.
 ```kotlin
@@ -262,11 +283,11 @@ class FirebaseRepository {
 ```
 Firebase authentication houd alleen het email en paswoord bij, als je meer informatie van een gebruiker wilt opslaan zul je zelf een gebruiker in firestore moeten opslaan. Wanneer je dan een nieuwe gebruiker registreert is het aangeraden om de firebase auth uid van de gebruiker op te vragen en deze te gebruiken als id voor het document van de user, dit maakt het makkelijk om de firestore user te linken aan de firebase auth user.
 
-### 2.6.2 Car Connect
+### 2.7.2 Car Connect
 
 Voor het linken van auto’s, gaan we de [carconnect API](https://www.carconnect.io/) gebruiken. Ook kunnen we met deze api gebruik maken van andere services. 
 
-## 2.7 Testing
+## 2.8 Testing
 
 TODO
 
