@@ -503,6 +503,34 @@ Omdat Kotlin en Native beide werken met Objective-C, wilt dit zeggen dat die cla
 
 Het komt er dus op neer dat alles dat de @objc annotatie heeft gecompileerd wordt naar Objective-C, en dat wordt dan terug gecompileerd naar Kotlin in de iosMain folder. 
 
+## 2.11 SKIE
+[SKIE](https://skie.touchlab.co)
+In ons project wordt SKIE niet gebruikt, aangezien we redelijk laat pas hierachter kwamen. SKIE zorgt ervoor dat coroutines op de beste manier gebruikt worden binnen swift.
+
+SKIE is heel handig, tijdbesparend zou ik het niet noemen, maar het kan zeker wat hoofdpijn voorkomen als je kijkt naar de features.
+
+Features
+
+### 2.11.1 Direct Linking
+Alle code die gegenereerd is, wordt direct aan Xcode gelinkt, daardoor hoef je zelf geen extra deployments meer op te zetten.
+
+### 2.11.2 Flows
+Flows kunnen nu gebruikt worden als AsyncSequence in Swift. Dit zorgt ervoor dat het element-type veilig en intact blijft.
+
+### 2.11.3 Suspend Interop
+suspend functies in Kotlin kunnen gebruikt worden in Swift op dezelfde manier dat swift "async" functies gebruikt worden. Hieronder valt ook achtergrond threads en cancellation.
+
+### 2.11.4 Transparant Enums
+Kotlin Enums worden nu fatsoenlijk omgezet naar swift Enums.
+
+### 2.11.5 Sealed Hierarchies
+Sealed classes/Interfaces in kotlin kunnen exhaustively in een "switch" statement gebruikt worden in Swift.
+
+### 2.11.6 Default Arguments
+Default arguments in swift worden ondersteund 🎉. 
+
+Bij de installatie/migration naar SKIE kan je in de gradle file per feature kiezen of je het wilt of niet. Heel customisable dus.
+
 # 3 Timeline
 
 In deze sectie gaan we bespreken in welke volgorde we gaan werken, en hoelang we inschatten dat we er mee bezig zijn.  
