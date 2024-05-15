@@ -531,6 +531,15 @@ Default arguments in swift worden ondersteund 🎉.
 
 Bij de installatie/migration naar SKIE kan je in de gradle file per feature kiezen of je het wilt of niet. Heel customisable dus.
 
+## 2.12 Android Supporting KMP
+[Blog](https://android-developers.googleblog.com/2024/05/android-support-for-kotlin-multiplatform-to-share-business-logic-across-mobile-web-server-desktop.html)
+
+Android is volop bezig met ondersteuning te verzorgen voor multiplatform, zodat je gemakkelijk business logica kan delen met andere platformen, het idee is om ervoor te zorgen dat dat gedeeld gaat kunnen worden met servers, android devices, iOS devices, desktop apps en webapps. De Android Engineers en JetBrains werken samen om Jetpack libraries te supporten voor KMP. In deze blog wordt er vermeld dat Annotaties, Collections, en DataStore nu volledig ondersteund worden in KMP. 
+
+Ook gaat er support komen voor de validatie van binary compatibility voor iOS. Er is ook verder gewerkt voor support van Lifecycles, Room, en ViewModels. 
+
+De Android Engineers hebben ook samengewerkt met de JetBrains Engineers om de compiler performance te verbeteren. Dit is gelukt met een 18% versnelling tijdens het compilen. Het Android team heeft de build-time ook 2x zo snel kunnen maken. 
+
 # 3 Timeline
 
 In deze sectie gaan we bespreken in welke volgorde we gaan werken, en hoelang we inschatten dat we er mee bezig zijn.  
