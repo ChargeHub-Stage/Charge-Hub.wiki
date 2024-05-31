@@ -59,7 +59,7 @@ Voor de dependency injection gaan we het [Koin](https://insert-koin.io/) framewo
 
 ## 2.4 View Models
 
-Voor shared view models gaan wij een library gebruiken genaamd [KMM-ViewModel](https://github.com/rickclephas/KMM-ViewModel). Dit is een zeer goed gedocumenteerde library die ervoor zorgt dat we de viewmodels tussen iOS en Android kunnen delen. De reden dat we voor dit gekozen hebben is omdat er zeer goede documentatie voor is, en ook zijn er artikelen over te vinden, over het algemeen lijkt dit ook een zeer goed onderhouden library te zijn.
+Voor shared view models gaan wij een library gebruiken genaamd [KMP-ObservableViewModel](https://github.com/rickclephas/KMM-ViewModel). Dit is een zeer goed gedocumenteerde library die ervoor zorgt dat we de viewmodels tussen iOS en Android kunnen delen. De reden dat we voor dit gekozen hebben is omdat er zeer goede documentatie voor is, en ook zijn er artikelen over te vinden, over het algemeen lijkt dit ook een zeer goed onderhouden library te zijn.
 
 ### Implementation
 
